@@ -1,4 +1,4 @@
-@inject IJSRuntime JS
+@inject NavigationManager Nav
 
 <section class="sec hero" id="about">
     <div class="hero-meta">
@@ -48,8 +48,5 @@
 </section>
 
 @code {
-    private async Task ScrollTo(string id)
-    {
-        await JS.InvokeVoidAsync("BlazorScrollToId", id);
-    }
+    private void ScrollTo(string id) => Nav.NavigateTo($"/#{id}");
 }

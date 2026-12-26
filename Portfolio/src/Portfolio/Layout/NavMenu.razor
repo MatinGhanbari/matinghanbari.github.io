@@ -3,7 +3,7 @@
 @implements IAsyncDisposable
 @using Portfolio.Services
 
-<div class="sb-brand-row">
+<div class="sb-brand-row" @ref="_host">
     <a class="sb-brand" href="/#about" @onclick="GoHome" @onclick:preventDefault style="justify-content: flex-start;">
         <img class="sb-avatar" src="assets/profile.webp" alt="Matin Ghanbari" />
         <div>

@@ -1,4 +1,5 @@
 @inject IJSRuntime JS
+@implements IAsyncDisposable
 
 <section class="sec" id="projects">
     <div class="sec-marker">
@@ -74,9 +75,39 @@
 
 @code {
     private ElementReference stripEl;
+    private ProjectSectionJsClient? _js;
 
-    private async Task Scroll(int dir) =>
-        await JS.InvokeVoidAsync("PortfolioScrollStrip", stripEl, dir);
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && _js is null)
+        {
+            _js = await ProjectSectionJsInterop.StartAsync(
+                JS,
+                "./Components/Sections/ProjectSection.razor.js",
+                stripEl);
+        }
+    }
+
+    private async Task Scroll(int dir)
+    {
+        if (_js is not null)
+        {
+            await _js.ScrollStrip(dir);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_js is not null)
+        {
+            try
+            {
+                await _js.DisposeAsync();
+            }
+            catch { /* JS runtime may already be gone during teardown */ }
+            _js = null;
+        }
+    }
 
     private record Shipped(string Title, string Year, string Badge, string Img,
                            string Desc, string Role, ProjectLink[] Links);

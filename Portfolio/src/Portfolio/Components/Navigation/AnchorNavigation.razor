@@ -1,12 +1,17 @@
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavigationManager
+@implements IAsyncDisposable
+
+<span @ref="_host" hidden></span>
 
 @code {
+    private ElementReference _host;
+    private AnchorNavigationJsClient? _js;
+    private bool _disposed;
 
     protected override void OnInitialized()
     {
         base.OnInitialized();
-
         NavigationManager.LocationChanged += OnLocationChanged;
     }
 
@@ -14,9 +19,14 @@
     {
         await base.OnAfterRenderAsync(firstRender);
 
-        if (firstRender)
+        if (firstRender && _js is null)
         {
-            await JSRuntime.InvokeVoidAsync("initScrollReveal");
+            _js = await AnchorNavigationJsInterop.StartAsync(
+                JSRuntime,
+                "./Components/Navigation/AnchorNavigation.razor.js",
+                _host);
+
+            await _js.InitScrollReveal();
         }
 
         await ScrollToFragment();
@@ -24,11 +34,13 @@
 
     private async void OnLocationChanged(object? sender, LocationChangedEventArgs? e)
     {
+        if (_disposed) return;
         await ScrollToFragment();
     }
 
     private async Task ScrollToFragment()
     {
+        if (_disposed || _js is null) return;
         var uri = new Uri(NavigationManager.Uri, UriKind.Absolute);
         var fragment = uri.Fragment;
         if (fragment.StartsWith('#'))
@@ -42,8 +54,24 @@
 
             if (!string.IsNullOrEmpty(elementId))
             {
-                await JSRuntime.InvokeVoidAsync("BlazorScrollToId", elementId);
+                await _js.ScrollToId(elementId);
             }
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        NavigationManager.LocationChanged -= OnLocationChanged;
+        if (_js is not null)
+        {
+            try
+            {
+                await _js.DisposeAsync();
+            }
+            catch { /* JS runtime may already be gone during teardown */ }
+            _js = null;
         }
     }
 }

@@ -166,7 +166,7 @@
         new(
             "NexGen.MediatR.Extensions.Caching",
             "2.4.0",
-            "Blocked on WASM · FrameworkRef",
+            "Blocked on WASM · Issue #85",
             false,
             "Intended to cache GitHub API responses through MediatR pipeline behaviors with tag-based invalidation.",
             "Not referenced yet: v2.4.0 declares FrameworkReference Microsoft.AspNetCore.App (for IHttpContextAccessor), causing NETSDK1082 on browser-wasm.",
@@ -174,19 +174,20 @@
             {
                 new LibLink("GitHub", "https://github.com/MatinGhanbari/NexGen.MediatR.Extensions.Caching"),
                 new LibLink("NuGet", "https://www.nuget.org/packages/NexGen.MediatR.Extensions.Caching/"),
+                new LibLink("Issue #85", "https://github.com/MatinGhanbari/NexGen.MediatR.Extensions.Caching/issues/85"),
             }
         ),
         new(
             "TsTether.Blazor",
-            "0.1.0-preview.1",
-            "Planned · Pending NuGet",
-            false,
-            "Planned to migrate wwwroot/js/scripts.js into strongly typed .razor.ts contracts once published on NuGet.org.",
-            "Not referenced yet: preview Build package (~93.8 MB) is not on NuGet, keeping GitHub Actions builds lightweight.",
+            "0.4.0-preview.1",
+            "Active · NuGet 0.4.0-preview.1",
+            true,
+            "Replaces wwwroot/js/scripts.js with strongly typed .razor.ts contracts for navigation, scroll reveal, scroll-spy, drawer, and project strip scrolling.",
+            "Granular NuGet packages: Runtime, Build, and Generator (0.4.0-preview.1). Typed ES modules bundled via esbuild + tsc.",
             new[]
             {
                 new LibLink("GitHub", "https://github.com/MatinGhanbari/TsTether.Blazor"),
-                new LibLink("Issue #3", "https://github.com/MatinGhanbari/TsTether.Blazor/issues/3"),
+                new LibLink("NuGet Runtime", "https://www.nuget.org/packages/TsTether.Blazor.Runtime/"),
             }
         ),
     };
