@@ -15,6 +15,7 @@ public partial class NavMenu
         new("skills",     "Skills",     "05"),
         new("interests",  "Interests",  "06"),
         new("repositories",  "Repositories",  "07"),
+        new("libraries",  "Libraries",  "08"),
     };
 
     private string activeSection = "about";

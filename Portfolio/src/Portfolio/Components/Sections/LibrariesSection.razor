@@ -1,0 +1,193 @@
+<section class="sec" id="libraries">
+    <div class="sec-marker">
+        <span class="num">08</span>
+        <span>Libraries Used In This Portfolio</span>
+        <span class="rule"></span>
+    </div>
+
+    <h2 style="margin-bottom: 6px;">Built With My Open-Source Libraries</h2>
+    <p style="margin: 0 0 24px; max-width: 64ch; color: var(--fg-dim);">
+        Real packages and upcoming integrations used directly inside this Blazor WebAssembly site.
+    </p>
+
+    <div class="lib-grid">
+        @foreach (var lib in Libraries)
+        {
+            <article class="lib-card reveal">
+                <div class="lib-top">
+                    <span class="lib-ver">@lib.Version</span>
+                    <span class="lib-status @(lib.IsActive ? "active" : "planned")">@lib.Status</span>
+                </div>
+                <h3>@lib.Name</h3>
+                <p>@lib.Description</p>
+                <div class="lib-note">@lib.Note</div>
+                <div class="lib-links">
+                    @foreach (var link in lib.Links)
+                    {
+                        <a href="@link.Href" target="_blank" rel="noopener">@link.Label ↗</a>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<style>
+    .lib-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .lib-card {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: border-color .18s, transform .18s;
+    }
+
+    .lib-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+    }
+
+    .lib-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+    }
+
+    .lib-ver {
+        color: var(--fg-muted);
+        letter-spacing: .04em;
+    }
+
+    .lib-status {
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 1px solid var(--line-2);
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        font-size: 10px;
+    }
+
+    .lib-status.active {
+        color: var(--accent-2);
+        border-color: color-mix(in oklab, var(--accent), transparent 55%);
+        background: var(--accent-soft);
+    }
+
+    .lib-status.planned {
+        color: var(--fg-dim);
+        background: var(--bg-3);
+    }
+
+    .lib-card h3 {
+        margin: 0;
+        font-size: 16px;
+        color: var(--fg);
+        overflow-wrap: anywhere;
+    }
+
+    .lib-card p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--fg-dim);
+    }
+
+    .lib-note {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--fg-muted);
+        padding: 8px 10px;
+        border-radius: 6px;
+        background: var(--bg-3);
+        border: 1px solid var(--line);
+        overflow-wrap: anywhere;
+    }
+
+    .lib-links {
+        margin-top: auto;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    .lib-links a {
+        color: var(--fg-dim);
+        transition: color .15s;
+    }
+
+    .lib-links a:hover {
+        color: var(--accent-2);
+    }
+
+    @@media (max-width: 900px) {
+        .lib-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .lib-card {
+            padding: 14px;
+            gap: 8px;
+        }
+
+        .lib-card h3 {
+            font-size: 15px;
+        }
+    }
+</style>
+
+@code {
+    private record LibLink(string Label, string Href);
+    private record LibraryEntry(string Name, string Version, string Status, bool IsActive,
+                                string Description, string Note, LibLink[] Links);
+
+    private static readonly LibraryEntry[] Libraries =
+    {
+        new(
+            "NexGen.MediatR.Extensions.Caching",
+            "2.4.0",
+            "Blocked on WASM · FrameworkRef",
+            false,
+            "Intended to cache GitHub API responses through MediatR pipeline behaviors with tag-based invalidation.",
+            "Not referenced yet: v2.4.0 declares FrameworkReference Microsoft.AspNetCore.App (for IHttpContextAccessor), causing NETSDK1082 on browser-wasm.",
+            new[]
+            {
+                new LibLink("GitHub", "https://github.com/MatinGhanbari/NexGen.MediatR.Extensions.Caching"),
+                new LibLink("NuGet", "https://www.nuget.org/packages/NexGen.MediatR.Extensions.Caching/"),
+            }
+        ),
+        new(
+            "TsTether.Blazor",
+            "0.1.0-preview.1",
+            "Planned · Pending NuGet",
+            false,
+            "Planned to migrate wwwroot/js/scripts.js into strongly typed .razor.ts contracts once published on NuGet.org.",
+            "Not referenced yet: preview Build package (~93.8 MB) is not on NuGet, keeping GitHub Actions builds lightweight.",
+            new[]
+            {
+                new LibLink("GitHub", "https://github.com/MatinGhanbari/TsTether.Blazor"),
+                new LibLink("Issue #3", "https://github.com/MatinGhanbari/TsTether.Blazor/issues/3"),
+            }
+        ),
+    };
+}

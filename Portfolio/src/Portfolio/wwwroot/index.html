@@ -26,14 +26,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <!-- Preconnect -->
+    <!-- Google fonts (non-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    </noscript>
 
     <!-- OpenGraph -->
     <meta property="og:site_name" content="MatinGhanbari Portfolio" />
@@ -42,17 +41,57 @@
     <meta property="og:image" content="images/social/banner-1200x630.jpg" />
     <meta property="og:image:type" content="image/jpg" />
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
-
     <!-- CSS Preload -->
-    <link rel="preload" href="css/styles.css" as="style" asp-append-version="true" />
-    <link rel="preload" href="css/app.css" as="style" asp-append-version="true" />
+    <link rel="preload" href="css/styles.css" as="style" />
+    <link rel="preload" href="css/app.css" as="style" />
 
     <!-- CSS -->
-    <link href="css/styles.css" rel="stylesheet" asp-append-version="true" />
-    <link href="css/app.css" rel="stylesheet" asp-append-version="true" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/app.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="favicon.png" />
+
+    <!-- Minimal inline splash screen styles (replaces Bootstrap CDN) -->
+    <style>
+        .splash-root {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            background-color: transparent;
+        }
+        .splash-logo {
+            max-width: 300px;
+            width: 40%;
+            height: auto;
+            rotate: 10deg;
+        }
+        .splash-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding-bottom: 1.5rem;
+            font-size: 0.7rem;
+            font-family: ui-monospace, "SF Mono", Menlo, monospace;
+            color: #fff;
+        }
+        .splash-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+            opacity: 0.75;
+        }
+        .splash-meta {
+            opacity: 0.5;
+        }
+    </style>
 </head>
 
 <body>
@@ -64,52 +103,36 @@
     <!-- End Google Tag Manager (noscript) -->
 
     <div id="app">
-        <div class="position-fixed top-0 start-0 w-100 vh-100 d-flex justify-content-center align-items-center"
-             style="z-index: 999; background-color: transparent;">
+        <div class="splash-root">
+            <img src="images/logo/logo-white.webp" class="splash-logo" alt="Logo">
 
-            <img src="images/logo/logo-white.webp"
-                 class="img-fluid"
-                 style="width: 40%; max-width: 300px; rotate: 10deg;"
-                 alt="Logo">
-
-            <div class="position-absolute bottom-0 w-100 text-center pb-4" style="font-size: 0.7rem;">
-                <!-- Line 1: Spinner and Loading Text -->
-                <div class="d-flex align-items-center justify-content-center mb-1">
+            <div class="splash-footer">
+                <div class="splash-status">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid"
                          style="width: 1.25rem; height: 1.25rem; background: transparent; shape-rendering: auto; display: block;">
                         <g>
-                            <!-- Primary White Pulse -->
                             <circle stroke-width="3" stroke="#ffffff" fill="none" r="0" cy="50" cx="50">
                                 <animate begin="0s" calcMode="spline" keySplines="0 0.2 0.8 1" keyTimes="0;1" values="0;40" dur="1.2s" repeatCount="indefinite" attributeName="r" />
                                 <animate begin="0s" calcMode="spline" keySplines="0.2 0 0.8 1" keyTimes="0;1" values="1;0" dur="1.2s" repeatCount="indefinite" attributeName="opacity" />
                             </circle>
-                            <!-- Secondary Gray Pulse -->
                             <circle stroke-width="3" stroke="#6c757d" fill="none" r="0" cy="50" cx="50">
                                 <animate begin="-0.6s" calcMode="spline" keySplines="0 0.2 0.8 1" keyTimes="0;1" values="0;40" dur="1.2s" repeatCount="indefinite" attributeName="r" />
                                 <animate begin="-0.6s" calcMode="spline" keySplines="0.2 0 0.8 1" keyTimes="0;1" values="1;0" dur="1.2s" repeatCount="indefinite" attributeName="opacity" />
                             </circle>
                         </g>
                     </svg>
-                    <span class="text-white opacity-75 small font-monospace ms-2">
-                        Loading...
-                    </span>
+                    <span>Loading...</span>
                 </div>
 
-                <!-- Line 2: Version Info -->
-                <div class="text-white opacity-50 small font-monospace">
+                <div class="splash-meta">
                     v1.0 &middot; Built with Blazor WebAssembly
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
-
     <!-- JS -->
-    <!-- <script src="gh-pages.js"></script> -->
-    <script src="js/scripts.js" defer asp-append-version="true"></script>
-    <script src="js/fontawesome.min.js" defer asp-append-version="true"></script>
-    <script src="_framework/blazor.webassembly.js" asp-append-version="true"></script>
+    <script src="js/scripts.js" defer></script>
+    <script src="_framework/blazor.webassembly.js"></script>
 </body>
 </html>
